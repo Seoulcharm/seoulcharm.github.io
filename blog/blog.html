@@ -1,17 +1,33 @@
 ---
-layout: default
-title: 대연동 서울참정형외과 블로그 소식
+layout: "default"
+title: "서울참정형외과·호호척추관절 건강정보 및 블로그 소식"
+description: "부산 대연동 서울참정형외과와 호호척추관절의 최신 건강정보, 척추·관절 관련 글 및 병원 소식을 확인하세요."
 ---
 
 <div class="blog-container">
-  <h2>서울참정형외과 최신 블로그 소식</h2>
+  <h1>서울참정형외과 최신 블로그 소식</h1>
   <p class="blog-subtext">
     서울참정형외과와 호호척추관절의 최신 소식을 확인하실 수 있습니다.
   </p>
 
-  <!-- 글 목록이 로딩되어 들어갈 영역 -->
+  <!-- Jekyll 빌드 시 본문에 최신 글을 출력: JS 없이도 검색·열람 가능 -->
   <div id="blog-posts" class="blog-grid">
+    {% for item in site.data.blog.items limit:12 %}
+    <div class="blog-card">
+      <a href="{{ item.link | escape }}" target="_blank" rel="noopener noreferrer">
+        <div class="thumb-wrapper">
+          <img src="{{ item.thumbnail | default: '/img/logo.jpg' | escape }}" alt="{{ item.title | escape }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/img/logo.jpg';">
+        </div>
+        <div class="card-content">
+          <span class="blog-source">{{ item.blogName | escape }}</span>
+          <h2>{{ item.title | escape }}</h2>
+          <div class="blog-date">{{ item.pubDate | date: '%Y-%m-%d' }}</div>
+        </div>
+      </a>
+    </div>
+    {% else %}
     <p class="loading">소식을 불러오는 중입니다...</p>
+    {% endfor %}
   </div>
 </div>
 
@@ -21,6 +37,8 @@ title: 대연동 서울참정형외과 블로그 소식
     margin: 40px auto;
     padding: 0 20px;
   }
+
+  .blog-container > h1 { color: var(--color-heading); font-size: var(--font-size-h2); }
 
   .blog-subtext {
     color: #666;
@@ -108,7 +126,7 @@ title: 대연동 서울참정형외과 블로그 소식
     margin-bottom: 10px;
   }
 
-  .blog-card h3 {
+  .blog-card h2, .blog-card h3 {
     font-size: 1rem;
     margin: 0 0 8px 0;
     line-height: 1.4;
@@ -179,7 +197,7 @@ const defaultImg = "https://seoulcharm.github.io/img/logo.jpg";
         throw new Error("블로그 게시글이 없습니다.");
       }
 
-      container.innerHTML = "";
+      const fragment = document.createDocumentFragment();
 
       // 최신 게시글 순으로 정렬한 뒤 12개만 표시
       const latestItems = [...items]
@@ -227,7 +245,7 @@ const defaultImg = "https://seoulcharm.github.io/img/logo.jpg";
         source.className = "blog-source";
         source.textContent = item.blogName || "서울참정형외과";
 
-        const heading = document.createElement("h3");
+        const heading = document.createElement("h2");
         heading.textContent = title;
 
         const date = document.createElement("div");
@@ -242,16 +260,18 @@ const defaultImg = "https://seoulcharm.github.io/img/logo.jpg";
         anchor.appendChild(content);
 
         card.appendChild(anchor);
-        container.appendChild(card);
+        fragment.appendChild(card);
       });
+      container.replaceChildren(fragment);
 
     })
  .catch(error => {
   console.error("블로그 JSON 불러오기 오류:", error);
 
+  if (container.querySelector(".blog-card")) return;
   container.innerHTML = `
     <p style="color:red; padding:15px;">
-      블로그 불러오기 오류: ${error.message}
+      최신 소식을 불러오지 못했습니다.
     </p>
     <p>
       <a href="https://blog.naver.com/seoulcharm1"
