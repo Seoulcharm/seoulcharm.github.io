@@ -54,6 +54,7 @@ jobs:
           ]
 
           OUTPUT = "blog/blog.json"
+          JEKYLL_OUTPUT = "_data/blog.json"
           items = []
 
           def fetch_blog(blog):
@@ -147,8 +148,10 @@ jobs:
               "items": items
           }
 
-          with open(OUTPUT, "w", encoding="utf-8") as f:
-              json.dump(data, f, ensure_ascii=False, indent=2)
+          for output in (OUTPUT, JEKYLL_OUTPUT):
+              os.makedirs(os.path.dirname(output), exist_ok=True)
+              with open(output, "w", encoding="utf-8") as f:
+                  json.dump(data, f, ensure_ascii=False, indent=2)
 
           print(f"총 {len(items)}개의 글을 최신순으로 저장했습니다.")
 
@@ -166,7 +169,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add blog/blog.json
+          git add blog/blog.json _data/blog.json
 
           if git diff --cached --quiet; then
             echo "변경된 내용이 없습니다."
