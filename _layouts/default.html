@@ -3,92 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>서울참정형외과의원 | 대연동·대연역·못골역 정형외과 척추관절 비수술 치료</title>
-  <meta name="description" content="부산 남구 대연동(대연역 5번 출구, 못골역 인근)에 위치한 서울참정형외과입니다. 정형외과 전문의가 척추, 어깨, 무릎 통증 비수술 치료 및 화/목 야간진료를 제공합니다.">  <meta name="keywords" content="대연동 정형외과, 대연역 정형외과, 못골역 정형외과, 부산 남구 정형외과, 서울참정형외과">
+  {% assign seo_title = page.title | default: site.title %}
+  {% assign seo_description = page.description | default: site.description %}
+  {% assign canonical_path = page.url %}
+  {% if page.home %}{% assign canonical_path = '/' %}{% endif %}
+  {% assign canonical_url = canonical_path | absolute_url %}
+  <title>{{ seo_title | escape }}</title>
+  <meta name="description" content="{{ seo_description | escape }}">
+  {% if page.keywords %}<meta name="keywords" content="{{ page.keywords | escape }}">{% endif %}
+  <link rel="canonical" href="{{ canonical_url | escape }}">
 
-  <!-- SNS 공유용 오픈그래프(Open Graph) 태그 -->
+  <!-- 페이지별 SNS 공유 정보 -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="대연동 서울참정형외과 | 척추·관절 비수술 통증치료">
-  <meta property="og:description" content="대연역 5번 출구 위치. 서울대 출신 정형외과 전문의, 목·허리디스크, 관절 통증 비수술 맞춤 치료, 화목 야간진료.">
-  <meta property="og:image" content="https://seoulcharm.github.io/img/bottom2.png"> 
-  <meta property="og:url" content="https://seoulcharm.github.io/">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="{{ page.og_title | default: seo_title | escape }}">
+  <meta property="og:description" content="{{ page.og_description | default: seo_description | escape }}">
+  <meta property="og:image" content="{{ '/img/bottom2.png' | absolute_url }}">
+  <meta property="og:url" content="{{ canonical_url | escape }}">
 
   <!-- 스타일시트 및 폰트 링크 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="{{ site.baseurl }}/style.css">
   
-  <!-- JSON-LD 구조화 데이터 삽입  -->
-   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  "name": "서울참정형외과의원",
-  "image": "https://seoulcharm.github.io/logo.png",
-  "@id": "https://seoulcharm.github.io/",
-  "url": "https://seoulcharm.github.io/",
-  "telephone": "051-791-1300",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "수영로 216, 2/3층",
-    "addressLocality": "남구",
-    "addressRegion": "부산광역시",
-    "postalCode": "48432",
-    "addressCountry": "KR"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 35.1360,  <!-- 정확한 위도/경도로 수정 -->
-    "longitude": 129.0915
-  },
-  "areaServed": [
-    { "@type": "AdministrativeArea", "name": "대연동" },
-    { "@type": "Place", "name": "대연역" },
-    { "@type": "Place", "name": "못골역" }
-  ],
-  "medicalSpecialty": "Orthopedic"
-      "sameAs": [
-      "https://blog.naver.com/seoulcharm1", 
-      "https://map.naver.com/p/entry/place/1758677828"
-    ],
-        "openingHours": [
-      "Mo-Fr 09:00-18:00",
-      "Sa 09:00-13:00"
-    ]
-    {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "대연동/대연역에서 야간진료하는 정형외과가 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네, 대연역 5번 출구(못골역 인근)에 위치한 서울참정형외과는 매주 화요일과 목요일 저녁 8시까지 야간진료를 시행하고 있습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "서울참정형외과 지하철 대연역 몇번출구에 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "부산 지하철 2호선 대연역 5번 출구에서 못골역 방향으로 약 130m 오시면 부산가구 옆 1층 다올약국 건물(2,3층)에 위치해 있습니다"
-      }
-       {
-      "@type": "Question",
-      "name": " 서울참정형외과 버스로 갈때 어느 정거장에 내리나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "문현동쪽에서 버스로 오시는경우"못골시장" 정거장에 내리셔서 대연역 방향으로 조금 내려오시면 됩니다."
-      }
-    }
-  ]
-}
-}
-</script>
-
-
-
-
+  {% include clinic-schema.html %}
+  {% if page.home %}{% include home-faq-schema.html %}{% endif %}
 </head>
 <body{% if page.home %} class="home"{% endif %}> 
   {% include header.html %}
