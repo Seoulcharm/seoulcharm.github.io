@@ -1,0 +1,15 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% assign content_pages = site.pages | where: "layout", "default" | sort: "url" %}
+  {% for item in content_pages %}
+    {% unless item.sitemap == false %}
+      {% assign item_path = item.url %}
+      {% if item.home %}{% assign item_path = '/' %}{% endif %}
+  <url><loc>{{ item_path | absolute_url | xml_escape }}</loc></url>
+    {% endunless %}
+  {% endfor %}
+</urlset>

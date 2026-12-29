@@ -710,3 +710,23 @@ hr.dotted-line {
         margin-bottom: 9px !important;
     }
 }
+
+
+/* SEO: 실제 방문자에게도 보이는 짧은 안내 / 기존 배너·메뉴 디자인 유지 */
+body.home .sections { flex-wrap: wrap; }
+.home-intro { flex: 0 0 100%; text-align: center; margin: 0 0 24px; }
+.home-intro h1 { margin: 0 0 8px; color: #23378b; font-size: clamp(1.35rem, 2.3vw, 2rem); }
+.home-intro p { margin: 0 0 5px; word-break: keep-all; }
+.home-intro-lead { font-weight: 600; }
+.home-image-heading { margin: 0; }
+.home-care-links { max-width: 1024px; margin: 24px auto 0; padding: 0 16px; text-align: center; }
+.home-care-links h2 { font-size: 1.2rem; margin-bottom: 12px; }
+.home-care-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.home-care-links a { display: block; border: 1px solid #dce3ed; padding: 8px 12px; border-radius: 6px; color: #23378b; background: #fff; font-size: .9rem; }
+.home-care-links a:hover, .home-care-links a:focus-visible { background: #edf2fa; color: #23378b; }
+.department-index ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 12px; }
+.department-index a { display: block; padding: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; color: #23378b; }
+.department-index a:hover, .department-index a:focus-visible { background: #edf2fa; color: #23378b; }
+
+.home-info-heading { color: var(--color-text); font-size: var(--font-size-h3); }
+@media screen and (max-width: 840px) { .home-info-heading { font-size: 1.15rem; } }

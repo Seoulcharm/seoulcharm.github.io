@@ -1,12 +1,12 @@
 ---
-layout: default
-title: 서울참정형외과의원 | 대연동 대연역 못골역 정형외과
-description: 부산 남구 대연동 대연역 5번 출구 위치. 서울참정형외과의원 비수술 치료, 야간진료, 정형외과 전문의. 내성발톱수술
-keywords: 대연동 정형외과, 대연역 정형외과, 못골역 정형외과, 부산 남구 정형외과, 서울참정형외과, 내성발톱수술
-home: true 
+layout: "default"
+title: "서울참정형외과의원 | 대연동·대연역·못골역 정형외과 척추관절 비수술 치료"
+description: "부산 남구 대연동(대연역 5번 출구, 못골역 인근)에 위치한 서울참정형외과입니다. 정형외과 전문의가 척추, 어깨, 무릎 통증 비수술 치료 및 화/목 야간진료를 제공합니다."
+keywords: "대연동 정형외과, 대연역 정형외과, 못골역 정형외과, 부산 남구 정형외과, 서울참정형외과, 내성발톱수술"
+og_title: "대연동 서울참정형외과 | 척추·관절 비수술 통증치료"
+og_description: "대연역 5번 출구 위치. 서울대 출신 정형외과 전문의, 목·허리디스크, 관절 통증 비수술 맞춤 치료, 화목 야간진료."
+home: true
 ---
-
-<h1 style="display:none;">서울참정형외과의원 - 대연동, 대연역, 못골역 추천 정형외과</h1>
 
 <div class="banner">
   <picture>
@@ -19,34 +19,48 @@ home: true
 </div>
 
 <div class="sections">
+  <div class="home-intro">
+    <h1>부산 대연동 서울참정형외과의원</h1>
+    <p class="home-intro-lead">서울대학교 의과대학 출신 정형외과 전문의 · 척추·관절 진료 및 비수술 치료</p>
+    <p>대연역 5번 출구(못골역 인근) · 화·목 오후 8시까지 야간진료</p>
+  </div>
   <div class="section-box">
     <img src="img/icon/icon1.png" alt="서울참정형외과 진료시간 안내 아이콘" width="80">
-    <h3>진료시간</h3>
+    <h2 class="home-info-heading">진료시간</h2>
     <p>평일 9:00~18:00<br>토요일 9:00~13:00<br><strong>화/목 야간진료 18:00~20:00</strong><br>평일점심시간 13:00~14:00</p>
   </div>
   <div class="section-box">
     <img src="img/icon/icon2.png" alt="전화상담 문의 아이콘" width="80">
-    <h3>전화상담</h3>
+    <h2 class="home-info-heading">전화상담</h2>
     <p><strong>051-791-1300</strong><br>대연동 서울참정형외과로<br>문의 주시면 정성껏 상담드리겠습니다. </p>
   </div>
   <div class="section-box">
     <a href="https://naver.me/xBwJiqfD" target="_blank" title="네이버 지도에서 서울참정형외과 보기">
       <img src="img/icon/icon3.png" alt="대연역 서울참정형외과 오시는 길 아이콘" width="80">
     </a>
-    <h3>오시는 길</h3>
+    <h2 class="home-info-heading">오시는 길</h2>
     <p>부산 남구 수영로 216, 2/3층<br><strong>지하철 2호선 대연역 5번 출구</strong> (못골역 인근)</p>
   </div>
+</div>
+<div class="home-care-links" role="navigation" aria-label="주요 진료 분야">
+  <h2>주요 진료 분야</h2>
+  <ul>
+    <li><a href="/department/spine.html">척추 · 목/허리디스크</a></li>
+    <li><a href="/department/shoulder.html">어깨 · 오십견</a></li>
+    <li><a href="/department/knee.html">무릎 · 관절염</a></li>
+    <li><a href="/department/foot.html">족부 · 발목통증</a></li>
+    <li><a href="/department/hand.html">수부 · 손목통증</a></li>
+  </ul>
 </div>
 
 <div class="media">
   <div class="clear_fix h100"></div>
   <div class="clear_fix h80 pc"></div>
   <center>
-    <h2 style="font-size:0px; color:transparent; margin:0;">대연동 대연역 못골역 정형외과 - 서울참 건강 미디어</h2>
-    <picture>
+    <h2 class="home-image-heading"><picture>
       <source media="(max-width: 840px)" srcset="img/maintitle_media.jpg" width="90%">
       <img src="img/maintitle_media.jpg" alt="서울참정형외과 유튜브 및 미디어 안내" class="text_sizealls2 pc" data-aos="fade-down"/>
-    </picture>
+    </picture></h2>
   </center>
   <div class="clear_fix h80"></div>
   
@@ -75,11 +89,10 @@ home: true
   <div class="clear_fix h100"></div>
   <div class="clear_fix h80 pc"></div>
   <center>
-    <h2 style="font-size:0px; color:transparent; margin:0;">대연역 서울참정형외과의원 월간 진료 일정 안내</h2>
-    <picture>
+    <h2 class="home-image-heading"><picture>
       <source media="(max-width: 840px)" srcset="img/maintitle_schedule.jpg" width="90%">
       <img src="img/maintitle_schedule.jpg" alt="서울참정형외과 진료일정 타이틀" class="text_sizealls2 pc" data-aos="fade-down"/>
-    </picture>
+    </picture></h2>
   </center>
   <div class="clear_fix h100"></div>
   <div class="clear_fix h80 pc"></div>
@@ -97,10 +110,10 @@ home: true
   <div class="clear_fix h100"></div>
   <div class="clear_fix h80 pc"></div>
   <center>
-    <picture>
+    <h2 class="home-image-heading"><picture>
       <source media="(max-width: 840px)" srcset="img/maintitle_partner.jpg" width="90%">
       <img src="img/maintitle_partner.jpg" alt="서울참정형외과 협력기관 및 대학병원 연계" class="text_sizealls2 pc" data-aos="fade-down"/>
-    </picture>
+    </picture></h2>
   </center>
   <div class="clear_fix h80"></div>
   <img src="img/main3.png" alt="부산 남구 대연동 지역 협력 의료기관 현황" width="100%">
@@ -111,10 +124,10 @@ home: true
   <div class="clear_fix h100"></div>
   <div class="clear_fix h80 pc"></div>
   <center>
-    <picture>
+    <h2 class="home-image-heading"><picture>
       <source media="(max-width: 840px)" srcset="img/maintitle_map.jpg" width="90%">
       <img src="img/maintitle_map.jpg" alt="대연역 5번 출구 서울참정형외과 지도 및 찾아오시는 길" class="text_sizealls2 pc" data-aos="fade-down"/>
-    </picture>
+    </picture></h2>
   </center>
   <div class="clear_fix h80"></div>
   <div id="map"></div>
